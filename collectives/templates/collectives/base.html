@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FinTeamsHub{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'collectives/catalog.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page"><a class="brand" href="{% url 'collectives:catalog' %}">FinTeamsHub</a></div>
+  </header>
+  <main class="page content">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,3 +1,31 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
-# Create your views here.
+from .models import Collective
+
+
+def catalog(request):
+    category = request.GET.get('category', '')
+    if category not in Collective.Category.values:
+        category = ''
+    query = request.GET.get('q', '').strip()[:120]
+    collectives = Collective.objects.all()
+    if category:
+        collectives = collectives.filter(category=category)
+    if query:
+        # SQLite's default LIKE is case-insensitive only for ASCII.
+        folded_query = query.casefold()
+        collectives = [
+            collective for collective in collectives
+            if folded_query in collective.name.casefold()
+        ]
+    return render(request, 'collectives/catalog.html', {
+        'collectives': collectives,
+        'categories': Collective.Category.choices,
+        'category': category,
+        'query': query,
+    })
+
+
+def detail(request, slug):
+    collective = get_object_or_404(Collective, slug=slug)
+    return render(request, 'collectives/detail.html', {'collective': collective})
