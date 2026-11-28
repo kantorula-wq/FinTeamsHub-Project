@@ -3,25 +3,8 @@
 {% block title %}{{ collective.name }} | FinTeamsHub{% endblock %}
 
 {% block content %}
-<p><a href="{% url 'collectives:catalog' %}">К каталогу</a></p>
-<article class="detail">
-  <p class="category">{{ collective.get_category_display }}</p>
-  <h1>{{ collective.name }}</h1>
-  {{ collective.description|linebreaks }}
-  <h2>Информация об отборе</h2>
-  <dl>
-    <dt>Дата</dt>
-    <dd>{{ collective.selection_date|date:"d.m.Y"|default:"Уточняется" }}</dd>
-    <dt>Место</dt>
-    <dd>{{ collective.selection_place|default:"Уточняется" }}</dd>
-    {% if collective.phone %}
-      <dt>Телефон</dt>
-      <dd>{{ collective.phone }}</dd>
-    {% endif %}
-    {% if collective.vk_url %}
-      <dt>Сообщество</dt>
-      <dd><a href="{{ collective.vk_url }}">ВКонтакте</a></dd>
-    {% endif %}
-  </dl>
+<a href="{% url 'collectives:catalog' %}?category={{ collective.category }}">К каталогу</a>
+<article class="card detail-page">
+  {% include 'collectives/collective_info.html' %}
 </article>
 {% endblock %}

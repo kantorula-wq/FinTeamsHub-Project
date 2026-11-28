@@ -8,11 +8,24 @@
   <link rel="stylesheet" href="{% static 'collectives/catalog.css' %}">
 </head>
 <body>
-  <header class="site-header">
-    <div class="page"><a class="brand" href="{% url 'collectives:catalog' %}">FinTeamsHub</a></div>
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="{% url 'collectives:catalog' %}">
+        <span class="logo__mark" aria-hidden="true">FT</span>
+        <span class="logo__title">Fin<span>Teams</span> Hub</span>
+      </a>
+      <nav class="tabs" aria-label="Разделы каталога">
+        {% for value, label in categories %}
+          <a class="tabs__btn{% if category == value %} is-active{% endif %}"
+             {% if category == value %}aria-current="page"{% endif %}
+             href="{% url 'collectives:catalog' %}?category={{ value }}">{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
   </header>
-  <main class="page content">
+  <main class="main">
     {% block content %}{% endblock %}
   </main>
+  <footer class="footer">FinTeamsHub — студенческие команды и коллективы</footer>
 </body>
 </html>

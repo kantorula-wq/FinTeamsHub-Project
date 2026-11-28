@@ -1,0 +1,21 @@
+<div class="modal__img cover cover--{{ collective.category }}" aria-hidden="true">{{ collective.name }}</div>
+<div class="modal__content">
+  <h1 class="modal__title" id="title-{{ collective.pk }}">{{ collective.name }}</h1>
+  <p class="modal__type">{{ collective.get_category_display }}</p>
+  {{ collective.description|linebreaks }}
+  {% if collective.phone or collective.vk_url %}
+    <ul class="modal__list">
+      {% if collective.phone %}
+        <li><span class="modal__label">Телефон</span>{{ collective.phone }}</li>
+      {% endif %}
+      {% if collective.vk_url %}
+        <li><span class="modal__label">Сообщество</span><a class="modal__link" href="{{ collective.vk_url }}" target="_blank" rel="noopener noreferrer">ВКонтакте</a></li>
+      {% endif %}
+    </ul>
+  {% endif %}
+  <span class="modal__label">Расписание отбора</span>
+  <div class="modal__schedule">
+    <div>Дата: {{ collective.selection_date|date:"d.m.Y"|default:"Уточняется" }}</div>
+    <div>Место: {{ collective.selection_place|default:"Уточняется" }}</div>
+  </div>
+</div>
