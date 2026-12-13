@@ -1,0 +1,10 @@
+{% extends 'collectives/base.html' %}
+
+{% block title %}{{ collective.name }} | FinTeamsHub{% endblock %}
+
+{% block content %}
+<a href="{% url 'collectives:catalog' %}?category={{ collective.category }}">К каталогу</a>
+<article class="card detail-page">
+  {% include 'collectives/collective_info.html' %}
+</article>
+{% endblock %}

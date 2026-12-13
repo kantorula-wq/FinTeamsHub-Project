@@ -1,0 +1,61 @@
+{% extends 'collectives/base.html' %}
+
+{% block title %}Каталог коллективов | FinTeamsHub{% endblock %}
+
+{% block content %}
+<div class="section-head">
+  <h1 class="modal__title">{% if category == 'creative' %}Творческие коллективы{% else %}Спортивные сборные{% endif %}</h1>
+  <p>{% if category == 'creative' %}Студии и коллективы Финансового университета.{% else %}Команды Финансового университета и информация об отборах.{% endif %}</p>
+</div>
+
+<form class="search" method="get" role="search">
+  <input type="hidden" name="category" value="{{ category }}">
+  <input name="q" type="search" aria-label="Название коллектива"
+         placeholder="Название коллектива" value="{{ query }}" maxlength="120">
+  <button type="submit">Найти</button>
+  {% if query %}<a href="?category={{ category }}">Сбросить</a>{% endif %}
+</form>
+
+<div class="catalog">
+  {% for collective in collectives %}
+    <article class="card">
+      {% if collective.cover_photo %}
+        <img class="card__img" src="{{ collective.cover_photo.url }}" alt="{{ collective.name }}" loading="lazy">
+      {% else %}
+        <div class="card__img cover cover--{{ collective.category }}" aria-hidden="true">{{ collective.name }}</div>
+      {% endif %}
+      <div class="card__body">
+        <span class="card__tag">{{ collective.get_category_display }}</span>
+        <h2 class="card__title">{{ collective.name }}</h2>
+        <p class="card__leader">{{ collective.description|truncatechars:145 }}</p>
+        <a class="btn btn--primary" href="{% url 'collectives:detail' collective.slug %}"
+           data-dialog="details-{{ collective.pk }}">Подробнее</a>
+      </div>
+      <dialog class="modal" id="details-{{ collective.pk }}" aria-labelledby="title-{{ collective.pk }}">
+        <div class="modal__wrap">
+          <form method="dialog">
+            <button type="submit" class="modal__close" aria-label="Закрыть">&times;</button>
+          </form>
+          {% include 'collectives/collective_info.html' %}
+        </div>
+      </dialog>
+    </article>
+  {% empty %}
+    <p class="empty">В этом разделе нет коллективов по выбранным условиям.</p>
+  {% endfor %}
+</div>
+<script>
+  document.querySelectorAll('a[data-dialog]').forEach((link) => {
+    const dialog = document.getElementById(link.dataset.dialog);
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>
+{% endblock %}

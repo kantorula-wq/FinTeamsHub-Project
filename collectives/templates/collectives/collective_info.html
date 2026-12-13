@@ -1,0 +1,63 @@
+{% if collective.cover_photo %}
+  <img class="modal__img" src="{{ collective.cover_photo.url }}" alt="{{ collective.name }}" loading="lazy">
+{% else %}
+  <div class="modal__img cover cover--{{ collective.category }}" aria-hidden="true">{{ collective.name }}</div>
+{% endif %}
+<div class="modal__content">
+  <h1 class="modal__title" id="title-{{ collective.pk }}">{{ collective.name }}</h1>
+  <p class="modal__type">{{ collective.get_category_display }}</p>
+  {% if collective.leader %}
+    <p><span class="modal__label">
+      {% if collective.leader_role %}{{ collective.leader_role }}{% elif collective.category == 'sport' %}Тренер{% else %}Руководитель{% endif %}
+    </span>{{ collective.leader }}</p>
+  {% endif %}
+  <h2 class="modal__section">О коллективе</h2>
+  {{ collective.description|linebreaks }}
+  {% if collective.achievements %}
+    <h2 class="modal__section">Достижения</h2>
+    {{ collective.achievements|linebreaks }}
+  {% endif %}
+  {% with photos=collective.photos.all %}
+    {% if photos %}
+      <h2 class="modal__section">Галерея</h2>
+      <div class="photo-gallery">
+        {% for photo in photos %}
+          <figure>
+            <a href="{{ photo.image.url }}" target="_blank" rel="noopener">
+              <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:collective.name }}" loading="lazy">
+            </a>
+            {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+          </figure>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  <h2 class="modal__section">Как вступить</h2>
+  {% if collective.joining_instructions %}
+    {{ collective.joining_instructions|linebreaks }}
+  {% endif %}
+  {% if collective.phone or collective.vk_url %}
+    <ul class="modal__list">
+      {% if collective.phone %}
+        <li>
+          <span class="modal__label">Телефон</span>
+          <div class="phone-contact">
+            <span>{{ collective.phone }}</span>
+            <button type="button" class="phone-contact__copy" data-copy-phone="{{ collective.phone }}">Скопировать</button>
+            <span class="phone-contact__status" role="status"></span>
+          </div>
+        </li>
+      {% endif %}
+      {% if collective.vk_url %}
+        <li><span class="modal__label">Сообщество</span><a class="modal__link" href="{{ collective.vk_url }}" target="_blank" rel="noopener noreferrer">ВКонтакте</a></li>
+      {% endif %}
+    </ul>
+  {% endif %}
+  <span class="modal__label">Расписание отбора</span>
+  <div class="modal__schedule">
+    <div>Дата: {{ collective.selection_date|date:"d.m.Y"|default:"Уточняется" }}</div>
+    <div>Время: {{ collective.selection_time|default:"Уточняется" }}</div>
+    {% if collective.selection_notes %}<div>{{ collective.selection_notes|urlize|linebreaksbr }}</div>{% endif %}
+    <div>Место: {{ collective.selection_place|default:"Уточняется" }}</div>
+  </div>
+</div>

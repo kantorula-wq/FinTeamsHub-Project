@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FinTeamsHub{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'collectives/catalog.css' %}">
+  <script defer src="{% static 'collectives/copy-phone.js' %}"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="{% url 'collectives:catalog' %}">
+        <span class="logo__title">Fin<span>Teams</span>Hub</span>
+      </a>
+      <nav class="tabs" aria-label="Разделы каталога">
+        {% for value, label in categories %}
+          <a class="tabs__btn{% if category == value %} is-active{% endif %}"
+             {% if category == value %}aria-current="page"{% endif %}
+             href="{% url 'collectives:catalog' %}?category={{ value }}">{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <img class="header__university" src="{% static 'collectives/financial-university.png' %}"
+           width="768" height="260" alt="Финансовый университет при Правительстве Российской Федерации">
+    </div>
+  </header>
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">FinTeamsHub — студенческие команды и коллективы</footer>
+</body>
+</html>
