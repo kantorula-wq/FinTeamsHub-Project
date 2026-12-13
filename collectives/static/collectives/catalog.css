@@ -390,3 +390,28 @@ img.modal__img { display: block; }
   height: clamp(200px, 44vw, 390px);
   object-fit: cover;
 }
+
+.phone-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+}
+
+.phone-contact__copy {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.65rem;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.phone-contact__copy:hover { background: var(--color-bg); }
+
+.phone-contact__status {
+  color: var(--color-logo-teal);
+  font-size: 0.85rem;
+}

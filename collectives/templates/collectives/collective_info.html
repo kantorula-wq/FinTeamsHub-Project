@@ -39,7 +39,14 @@
   {% if collective.phone or collective.vk_url %}
     <ul class="modal__list">
       {% if collective.phone %}
-        <li><span class="modal__label">Телефон</span>{{ collective.phone }}</li>
+        <li>
+          <span class="modal__label">Телефон</span>
+          <div class="phone-contact">
+            <span>{{ collective.phone }}</span>
+            <button type="button" class="phone-contact__copy" data-copy-phone="{{ collective.phone }}">Скопировать</button>
+            <span class="phone-contact__status" role="status"></span>
+          </div>
+        </li>
       {% endif %}
       {% if collective.vk_url %}
         <li><span class="modal__label">Сообщество</span><a class="modal__link" href="{{ collective.vk_url }}" target="_blank" rel="noopener noreferrer">ВКонтакте</a></li>
