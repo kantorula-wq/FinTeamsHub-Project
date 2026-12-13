@@ -19,7 +19,11 @@
 <div class="catalog">
   {% for collective in collectives %}
     <article class="card">
-      <div class="card__img cover cover--{{ collective.category }}" aria-hidden="true">{{ collective.name }}</div>
+      {% if collective.cover_photo %}
+        <img class="card__img" src="{{ collective.cover_photo.url }}" alt="{{ collective.name }}" loading="lazy">
+      {% else %}
+        <div class="card__img cover cover--{{ collective.category }}" aria-hidden="true">{{ collective.name }}</div>
+      {% endif %}
       <div class="card__body">
         <span class="card__tag">{{ collective.get_category_display }}</span>
         <h2 class="card__title">{{ collective.name }}</h2>
