@@ -15,7 +15,17 @@ class CollectiveAdmin(admin.ModelAdmin):
     list_filter = ['category']
     search_fields = ['name', 'leader']
     fieldsets = [
-        ('Коллектив', {'fields': ['name', 'slug', 'category', 'leader', 'leader_role', 'description', 'achievements', 'cover_photo']}),
-        ('Расписание отбора', {'fields': ['selection_date', 'selection_time', 'selection_place', 'selection_notes', 'joining_instructions']}),
+        ('Коллектив', {
+            'fields': [
+                'name', 'slug', 'category', 'leader', 'leader_role',
+                'description', 'achievements', 'cover_photo',
+            ],
+        }),
+        ('Расписание отбора', {
+            'fields': [
+                'selection_date', 'selection_time', 'selection_place',
+                'selection_notes', 'joining_instructions',
+            ],
+        }),
         ('Контакты', {'fields': ['phone', 'vk_url']}),
     ]

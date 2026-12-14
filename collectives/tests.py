@@ -54,8 +54,16 @@ class CatalogTests(TestCase):
         self.assertNotContains(response, self.creative.name)
 
     def test_detail_displays_leader_and_selection_schedule(self):
-        response = self.client.get(reverse('collectives:detail', args=[self.sport.slug]))
-        for value in (self.sport.name, self.sport.leader, '12.09.2027', '18:00', self.sport.selection_place):
+        response = self.client.get(
+            reverse('collectives:detail', args=[self.sport.slug]),
+        )
+        for value in (
+            self.sport.name,
+            self.sport.leader,
+            '12.09.2027',
+            '18:00',
+            self.sport.selection_place,
+        ):
             with self.subTest(value=value):
                 self.assertContains(response, value)
 
@@ -74,18 +82,24 @@ class CollectiveAdminTests(TestCase):
             description='Тренировки по гандболу.',
             selection_date=date(2027, 9, 12),
         )
-        cls.editor = get_user_model().objects.create_user(username='editor', is_staff=True)
+        cls.editor = get_user_model().objects.create_user(
+            username='editor', is_staff=True,
+        )
         cls.editor.user_permissions.add(Permission.objects.get(
             content_type__app_label='collectives',
             codename='change_collective',
         ))
 
     def setUp(self):
-        self.change_url = reverse('admin:collectives_collective_change', args=[self.collective.pk])
+        self.change_url = reverse(
+            'admin:collectives_collective_change', args=[self.collective.pk],
+        )
 
     def test_anonymous_visitor_is_redirected_to_admin_login(self):
         response = self.client.get(self.change_url)
-        self.assertRedirects(response, f"{reverse('admin:login')}?next={self.change_url}")
+        self.assertRedirects(
+            response, f"{reverse('admin:login')}?next={self.change_url}",
+        )
 
     def test_staff_member_without_permission_cannot_edit_collective(self):
         visitor = get_user_model().objects.create_user(username='staff', is_staff=True)
