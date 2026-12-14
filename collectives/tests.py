@@ -2,10 +2,17 @@ from datetime import date
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from .models import Collective
+from .views import search_key
+
+
+class SearchKeyTests(SimpleTestCase):
+    def test_search_key_normalizes_accents_and_case(self):
+        self.assertEqual(search_key('LIBERTE\u0301'), 'liberté')
+        self.assertNotEqual(search_key('LIBERTE'), search_key('Liberté'))
 
 
 class CatalogTests(TestCase):
@@ -52,6 +59,20 @@ class CatalogTests(TestCase):
             'q': 'шахматы',
         })
         self.assertNotContains(response, self.creative.name)
+
+    def test_catalog_search_matches_canonically_equivalent_names(self):
+        collective = Collective.objects.create(
+            name='Liberté',
+            slug='liberte',
+            category=Collective.Category.CREATIVE,
+        )
+        for query in ('Liberté', 'LIBERTE\u0301'):
+            with self.subTest(query=query.encode('unicode_escape')):
+                response = self.client.get(reverse('collectives:catalog'), {
+                    'category': Collective.Category.CREATIVE,
+                    'q': query,
+                })
+                self.assertEqual(list(response.context['collectives']), [collective])
 
     def test_detail_displays_leader_and_selection_schedule(self):
         response = self.client.get(

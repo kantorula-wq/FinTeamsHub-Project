@@ -1,6 +1,12 @@
+from unicodedata import normalize
+
 from django.shortcuts import get_object_or_404, render
 
 from .models import Collective
+
+
+def search_key(value):
+    return normalize("NFC", value.casefold())
 
 
 def catalog(request):
@@ -13,10 +19,10 @@ def catalog(request):
     )
     if query:
         # SQLite's default LIKE is case-insensitive only for ASCII.
-        folded_query = query.casefold()
+        folded_query = search_key(query)
         collectives = [
             collective for collective in collectives
-            if folded_query in collective.name.casefold()
+            if folded_query in search_key(collective.name)
         ]
     return render(request, 'collectives/catalog.html', {
         'collectives': collectives,
