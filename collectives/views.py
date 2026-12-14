@@ -8,7 +8,9 @@ def catalog(request):
     if category not in Collective.Category.values:
         category = Collective.Category.SPORT
     query = request.GET.get('q', '').strip()[:120]
-    collectives = Collective.objects.filter(category=category).prefetch_related('photos')
+    collectives = (
+        Collective.objects.filter(category=category).prefetch_related('photos')
+    )
     if query:
         # SQLite's default LIKE is case-insensitive only for ASCII.
         folded_query = query.casefold()
@@ -25,7 +27,9 @@ def catalog(request):
 
 
 def detail(request, slug):
-    collective = get_object_or_404(Collective.objects.prefetch_related('photos'), slug=slug)
+    collective = get_object_or_404(
+        Collective.objects.prefetch_related('photos'), slug=slug,
+    )
     return render(request, 'collectives/detail.html', {
         'collective': collective,
         'categories': Collective.Category.choices,
